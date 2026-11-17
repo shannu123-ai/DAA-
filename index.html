@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algorithm Explorer: Delivery Route Optimizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Algorithm Explorer</p>
+            <h1>Delivery Route Optimizer</h1>
+            <p class="team-note">A focused project built by a two-member team.</p>
+          </div>
+
+          <div class="hero-visual" aria-label="Delivery route planning illustration">
+            <div class="image-stack">
+              <img
+                src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80"
+                alt="Delivery van on a city route"
+                class="main-hero-image"
+              />
+              <div class="floating-badge">
+                <span class="badge-label">Avg. savings</span>
+                <strong>12.4%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app">
+        <section class="intro panel">
+          <h2>Why this problem matters</h2>
+          <p>
+            Real delivery companies need to plan routes that reduce travel time, fuel
+            use, and driver effort. Even small efficiency gains can save thousands of
+            dollars every month. This app compares several algorithmic strategies for
+            finding the lowest-cost delivery route between multiple locations.
+          </p>
+          <p>
+            Enter a list of cities and the travel times between them, then compare four
+            commonly used approaches: brute force, greedy, dynamic programming, and
+            backtracking. Each method finds the route from the selected start city,
+            returning to the same city after visiting all stops.
+          </p>
+        </section>
+
+        <section class="showcase-grid panel">
+          <article class="feature-card">
+            <img
+              src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1000&q=80"
+              alt="Logistics map planning"
+            />
+            <div class="feature-copy">
+              <h3>Smart routing</h3>
+              <p>Choose the route that limits wasted mileage and reduces delivery delays.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <img
+              src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1000&q=80"
+              alt="Delivery dashboard analytics"
+            />
+            <div class="feature-copy">
+              <h3>Data-first decisions</h3>
+              <p>Measure each algorithm by cost, complexity, and route quality with clarity.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <img
+              src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1000&q=80"
+              alt="City transportation and logistics"
+            />
+            <div class="feature-copy">
+              <h3>Operational impact</h3>
+              <p>Help teams improve fuel usage, scheduling, and driver productivity across routes.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel real-world-dashboard">
+          <div class="dashboard-header">
+            <div>
+              <p class="eyebrow subtle">Operations overview</p>
+              <h2>Live delivery performance</h2>
+            </div>
+            <span class="status-pill">+18.2% efficiency</span>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-tile tile-blue">
+              <span class="stat-label">Total miles saved</span>
+              <strong>742 km</strong>
+              <small>this week</small>
+            </div>
+            <div class="stat-tile tile-green">
+              <span class="stat-label">On-time arrivals</span>
+              <strong>96.8%</strong>
+              <small>average fleet</small>
+            </div>
+            <div class="stat-tile tile-purple">
+              <span class="stat-label">Driver effort</span>
+              <strong>-22%</strong>
+              <small>vs. manual routing</small>
+            </div>
+          </div>
+
+          <div class="route-preview">
+            <div class="map-panel">
+              <div class="route-dots">
+                <span class="dot dot-a">A</span>
+                <span class="dot dot-b">B</span>
+                <span class="dot dot-c">C</span>
+                <span class="dot dot-d">D</span>
+                <span class="dot dot-e">E</span>
+              </div>
+              <div class="route-path"></div>
+            </div>
+
+            <ul class="timeline-list">
+              <li>
+                <span class="time-pill">08:30</span>
+                <div>
+                  <strong>Depot dispatch</strong>
+                  <p>Route optimized for lower traffic and shortest path.</p>
+                </div>
+              </li>
+              <li>
+                <span class="time-pill">10:15</span>
+                <div>
+                  <strong>Mid-route check</strong>
+                  <p>Dynamic adjustments reduce idle time between stops.</p>
+                </div>
+              </li>
+              <li>
+                <span class="time-pill">12:40</span>
+                <div>
+                  <strong>Final delivery</strong>
+                  <p>Fuel costs and travel time stay under target threshold.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel control-panel">
+          <h2>Route settings</h2>
+          <form id="route-form" novalidate>
+            <div class="field-row">
+              <label>
+                Cities (comma separated)
+                <input id="cities-input" type="text" value="A, B, C, D, E" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                Start city
+                <select id="start-city"></select>
+              </label>
+            </div>
+
+            <div class="field-row matrix-box">
+              <label class="matrix-label">Travel time matrix</label>
+              <div id="matrix-container" class="matrix-container"></div>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" class="primary-btn">Analyze routes</button>
+              <button type="button" id="reset-btn" class="secondary-btn">Reset example</button>
+            </div>
+          </form>
+          <div id="error-message" class="alert hidden"></div>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="tab-bar" id="tab-bar" aria-label="Algorithm options">
+            <button class="tab-button is-active" data-tab="brute-force" type="button">Brute Force</button>
+            <button class="tab-button" data-tab="greedy" type="button">Greedy</button>
+            <button class="tab-button" data-tab="dynamic-programming" type="button">Dynamic Programming</button>
+            <button class="tab-button" data-tab="backtracking" type="button">Backtracking</button>
+          </div>
+
+          <div id="results"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
