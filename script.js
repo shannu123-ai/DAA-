@@ -18,6 +18,7 @@ const citiesInput = document.getElementById("cities-input");
 const startCitySelect = document.getElementById("start-city");
 const matrixContainer = document.getElementById("matrix-container");
 const errorBox = document.getElementById("error-message");
+const liveSummary = document.getElementById("live-summary");
 const resultsContainer = document.getElementById("results");
 const resetButton = document.getElementById("reset-btn");
 
@@ -29,6 +30,17 @@ function setError(message) {
   errorBox.textContent = message;
   errorBox.classList.remove("hidden");
   errorBox.classList.add("error");
+  liveSummary.textContent = "";
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#39;",
+  })[character]);
 }
 
 function clearError() {
@@ -59,11 +71,13 @@ function syncCitiesToMatrix() {
   const cities = formatCityList(citiesInput.value.split(","));
 
   if (cities.length < 2) {
+    setError("Please enter at least 2 cities.");
     return;
   }
 
   const uniqueCities = [...new Set(cities)];
   if (uniqueCities.length !== cities.length) {
+    setError("City names must be unique.");
     return;
   }
 
@@ -78,18 +92,19 @@ function syncCitiesToMatrix() {
   state.startIndex = Math.min(state.startIndex, cities.length - 1);
   renderStartOptions();
   renderMatrix();
+  solveAlgorithms();
   clearError();
 }
 
 function renderStartOptions() {
   startCitySelect.innerHTML = state.cities
-    .map((city, index) => `<option value="${index}">${city}</option>`)
+    .map((city, index) => `<option value="${index}">${escapeHtml(city)}</option>`)
     .join("");
   startCitySelect.value = String(state.startIndex);
 }
 
 function renderMatrix() {
-  const headings = ["<th></th>", ...state.cities.map((city) => `<th>${city}</th>`)].join("");
+  const headings = ["<th></th>", ...state.cities.map((city) => `<th>${escapeHtml(city)}</th>`)].join("");
   const rows = state.matrix
     .map((row, rowIndex) => {
       const cells = row
@@ -106,7 +121,7 @@ function renderMatrix() {
           </td>
         `)
         .join("");
-      return `<tr><th>${state.cities[rowIndex]}</th>${cells}</tr>`;
+      return `<tr><th>${escapeHtml(state.cities[rowIndex])}</th>${cells}</tr>`;
     })
     .join("");
 
@@ -350,7 +365,7 @@ function getBestRouteBacktracking(matrix, startIndex) {
       if (city === currentCity || (visitedMask & (1 << city))) continue;
       let minEdge = Infinity;
       for (let nextCity = 0; nextCity < n; nextCity += 1) {
-        if (nextCity === city || (visitedMask & (1 << nextCity))) continue;
+        if (nextCity === city) continue;
         minEdge = Math.min(minEdge, matrix[city][nextCity]);
       }
       if (minEdge !== Infinity) total += minEdge;
@@ -446,7 +461,7 @@ function solveAlgorithms() {
               </div>
               <div class="metric">
                 <span class="metric-label">Route</span>
-                <span class="metric-value route-string">${routeText}</span>
+                <span class="metric-value route-string">${escapeHtml(routeText)}</span>
               </div>
             </div>
             <ol class="steps">
@@ -458,7 +473,9 @@ function solveAlgorithms() {
       .join("");
 
     resultsContainer.innerHTML = cards;
-    switchActiveTab("brute-force");
+    const activeTab = tabs.find((button) => button.classList.contains("is-active"))?.dataset.tab ?? "brute-force";
+    switchActiveTab(activeTab);
+    liveSummary.textContent = `Best route: ${formatRoute(dynamicProgramming.route, cities)} — ${dynamicProgramming.cost.toFixed(0)} minutes`;
     clearError();
   } catch (error) {
     setError(error.message);
@@ -504,6 +521,7 @@ citiesInput.addEventListener("input", () => {
 
 startCitySelect.addEventListener("change", () => {
   state.startIndex = Number.parseInt(startCitySelect.value, 10) || 0;
+  solveAlgorithms();
 });
 
 matrixContainer.addEventListener("input", (event) => {
@@ -516,6 +534,9 @@ matrixContainer.addEventListener("input", (event) => {
   const value = Number.parseFloat(target.value);
   if (Number.isFinite(value) && value >= 0) {
     state.matrix[row][col] = value;
+    solveAlgorithms();
+  } else {
+    setError("Travel times must be non-negative numbers.");
   }
 });
 

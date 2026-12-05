@@ -493,6 +493,20 @@ select {
   font-weight: 700;
 }
 
+.live-summary {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eff6ff, #f3e8ff);
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.live-summary:empty {
+  display: none;
+}
+
 .alert.error {
   background: var(--warn-bg);
   color: var(--warn);
@@ -520,6 +534,13 @@ select {
   background: linear-gradient(135deg, #2563eb, #8b5cf6);
   color: white;
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+}
+
+.result-note {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .result-card {

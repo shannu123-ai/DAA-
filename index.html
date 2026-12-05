@@ -176,10 +176,11 @@
               <button type="button" id="reset-btn" class="secondary-btn">Reset example</button>
             </div>
           </form>
-          <div id="error-message" class="alert hidden"></div>
+          <div id="error-message" class="alert hidden" role="alert"></div>
+          <p id="live-summary" class="live-summary" role="status" aria-live="polite"></p>
         </section>
 
-        <section class="panel result-panel">
+        <section class="panel result-panel" aria-live="polite">
           <div class="tab-bar" id="tab-bar" aria-label="Algorithm options">
             <button class="tab-button is-active" data-tab="brute-force" type="button">Brute Force</button>
             <button class="tab-button" data-tab="greedy" type="button">Greedy</button>
@@ -187,6 +188,7 @@
             <button class="tab-button" data-tab="backtracking" type="button">Backtracking</button>
           </div>
 
+          <p class="result-note">Route and travel time recalculate with every edit. The route text changes only when the best visit order changes; tied routes can have the same best cost.</p>
           <div id="results"></div>
         </section>
       </main>
